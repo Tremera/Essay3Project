@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and Your Security</title>
+<meta name="description" content="A plain-language guide for everyday AI users: why AI answers about online safety still need checking, backed by peer-reviewed research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#121211,#ecebe6);--soft:light-dark(#4a4a46,#b9b8b1);--plane:light-dark(#e4e4e0,#262624);--line:light-dark(#c4c4be,#3b3b38);--yel:#ffe600;--onyel:#121211;--dark:#121211;--ondark:#f4f3ee;--link:light-dark(#0b3fd6,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html.lg{font-size:125%}
+@media(max-width:1100px){html.lg .hero,html.lg .two,html.lg .stat,html.lg .compare,html.lg .trap{grid-template-columns:1fr}}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .5em;font-weight:800}
+h2{font-size:clamp(1.75rem,calc(4vw + .25rem),2.625rem)}h3{font-size:1.3125rem;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.plane{background:var(--plane)}.lede{font-size:1.15em;color:var(--soft)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--yel);color:var(--onyel);padding:10px 14px;z-index:9;font-weight:700}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;flex:0 1 auto;margin-right:auto}
+.brand i{flex:none;width:22px;height:22px;background:var(--yel);clip-path:polygon(50% 0,100% 100%,0 100%);display:inline-block;border-bottom:2px solid var(--ink)}
+.panel{display:flex;align-items:center;gap:16px;flex:1}
+.top nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+.top nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px;font-size:0.9375rem;border-radius:6px}
+.top nav a:hover{background:var(--plane)}
+.tools{display:flex;gap:8px;flex:none}
+.tbtn{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:0.9375rem;font-weight:700;border-radius:8px;cursor:pointer}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#menuBtn{display:none;align-items:center;gap:8px}
+#menuBtn svg{flex:none}
+@media(max-width:1320px){
+  #menuBtn{display:inline-flex}
+  .panel{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:12px;background:var(--bg);border-bottom:2px solid var(--ink);padding:8px max(5vw,16px) 18px;max-height:calc(100vh - 70px);overflow-y:auto;box-shadow:0 12px 24px rgba(0,0,0,.15)}
+  .panel.open{display:flex}
+  .top nav{flex-direction:column;overflow:visible}
+  .top nav a{font-size:1.0625rem;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:0}
+  .tools{flex-wrap:wrap}
+  .tools .tbtn{flex:1 1 140px}
+}
+@media(max-width:1640px){
+  html.lg #menuBtn{display:inline-flex}
+  html.lg .panel{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:12px;background:var(--bg);border-bottom:2px solid var(--ink);padding:8px max(5vw,16px) 18px;max-height:calc(100vh - 70px);overflow-y:auto;box-shadow:0 12px 24px rgba(0,0,0,.15)}
+  html.lg .panel.open{display:flex}
+  html.lg .top nav{flex-direction:column;overflow:visible}
+  html.lg .top nav a{font-size:1.0625rem;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:0}
+  html.lg .tools{flex-wrap:wrap}
+  html.lg .tools .tbtn{flex:1 1 140px}
+}
+@media(max-width:360px){.brand span{font-size:.875rem}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i><span>AI and Your Security</span></a>
+    <button class="tbtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="panel"><svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span id="menuLbl">Menu</span></button>
+    <div class="panel" id="panel">
+      <nav aria-label="Page sections">
+        <a href="#tired">Security fatigue</a><a href="#ai">AI and accuracy</a><a href="#trust">Trust</a><a href="#steps">What to do</a><a href="#quiz">Quiz</a><a href="#faq">FAQ</a><a href="#sources">Sources</a><a href="#access">Accessibility</a>
+      </nav>
+      <div class="tools"><button class="tbtn" id="themeBtn" type="button">Dark mode</button><button class="tbtn" id="bigBtn" type="button" aria-pressed="false">Larger text</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.25rem,calc(5vw + .5rem),3.625rem)}
+.by{font-size:0.9375rem;color:var(--soft);margin-top:18px}
+.tldr{margin-top:22px;border:2px solid var(--ink);border-radius:10px;padding:16px 18px;max-width:560px}
+.tldr strong{display:block;margin-bottom:4px}
+.tldr p{margin:0;font-size:1rem}
+.chat{background:var(--plane);border-radius:18px;padding:clamp(18px,3vw,30px);position:relative}
+.msg{max-width:88%;padding:12px 16px;border-radius:16px;margin-bottom:12px;font-size:1rem;line-height:1.45}
+.me{margin-left:auto;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.bot{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.who{display:block;font-size:0.8125rem;font-weight:700;color:var(--soft);margin-bottom:2px}
+.me .who{color:inherit;opacity:.75}
+.caution{position:relative;margin:18px 0 0 auto;width:min(19rem,92%);background:var(--yel);color:var(--onyel);padding:14px 16px 14px 56px;border-radius:6px;border:2px solid #121211;transform:rotate(-2deg);box-shadow:0 10px 24px rgba(0,0,0,.18);font-weight:700;line-height:1.35}
+.caution svg{position:absolute;left:14px;top:14px}
+.caution small{display:block;font-weight:500;margin-top:4px;font-size:0.875rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="band" id="top" aria-labelledby="h1">
+  <div class="wrap hero">
+    <div>
+      <h1 id="h1">AI won't do your security thinking for you.</h1>
+      <p class="lede">A lot of us now ask ChatGPT or other AI tools whether a link is safe, whether an email is a scam, or how to fix a login problem. The answers are quick and easy to understand, but they still need to be checked.</p>
+      <div class="tldr" role="note">
+        <strong>Summary</strong>
+        <p>Many people ignore security advice because there is so much of it. AI tools are easier to use, but research shows they make many of the same mistakes people make, and we are more likely to believe them when they agree with us. AI can be a useful tool, but its answers should be verified.</p>
+      </div>
+      <p class="by">By Ashley Turnbull, cybersecurity student at Murray State University. Adapted from my open letter on AI and security advice.</p>
+    </div>
+    <figure class="chat" aria-label="Example chat: a person asks an AI if a link is safe and the AI confidently says yes without checking anything. A yellow caution note asks whether you checked.">
+      <div class="msg me"><span class="who">You</span>Got a text saying my package is delayed. Is this link safe? usps-redelivery-help.co</div>
+      <div class="msg bot"><span class="who">AI assistant</span>That looks like a USPS redelivery page, so it should be fine to use. Just enter your address and the small redelivery fee.</div>
+      <div class="msg me"><span class="who">You</span>Perfect, thanks!</div>
+      <div class="caution">
+        <svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M14 2 26 24H2Z" fill="none" stroke="#121211" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 10v6" stroke="#121211" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="20" r="1.5" fill="#121211"/></svg>
+        This is not a real USPS website.
+        <small>The real site is usps.com. The person never checked.</small>
+      </div>
+      <figcaption class="sr" style="position:absolute;left:-9999px">Illustration of a made-up chat, written to show the problem.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pile{display:grid;padding-top:8px}
+.note{position:relative;margin:8px auto 0;width:min(21rem,92%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 6px 18px rgba(0,0,0,.08);font-size:0.9375rem;line-height:1.35}
+.note b{display:block;font-size:0.8125rem;color:var(--soft);font-weight:700}
+.quote{border-left:6px solid var(--ink);padding:4px 0 4px 16px;margin:18px 0;font-size:1.05em}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band plane" id="tired" aria-labelledby="h-tired">
+  <div class="wrap two">
+    <div>
+      <h2 id="h-tired">Why we stopped listening to the experts</h2>
+      <p>It can be easy to say people ignore security advice because they are lazy or careless, but the research tells a different story. When Stanton and colleagues interviewed everyday computer users, people described the same thing over and over: constant password changes, warnings, and rules to keep track of, until they stopped putting in the extra effort. Many started to believe that if an attacker wanted in, there was no stopping them (<a href="https://doi.org/10.1109/MITP.2016.84">Stanton et al.</a>). This is known as <strong>security fatigue</strong>.</p>
+      <p class="quote">I know I roll my eyes when I have to log back into Lockdown Browser and enter a code for the fifth time in a day, and I am a cybersecurity student.</p>
+      <p>None of these steps are bad ideas on their own. But on top of classes, jobs, and family, they make security feel like a never-ending chore, and the easiest choice starts to replace the safest one. Experts didn't lose people's trust because they were wrong. Their advice just was never designed around the way normal people live.</p>
+    </div>
+    <div class="pile" role="img" aria-label="A stack of security notifications piling up: reset your password, enter your 6-digit code, suspicious sign-in detected, update required, and accept the new terms.">
+      <div class="note" style="top:0;transform:rotate(-3deg)"><b>Account security</b>Your password expires in 3 days. Reset it now.</div>
+      <div class="note" style="transform:rotate(2deg)"><b>Verification</b>Enter the 6-digit code we sent to your phone.</div>
+      <div class="note" style="transform:rotate(-1.5deg)"><b>Alert</b>Suspicious sign-in attempt detected. Was this you?</div>
+      <div class="note" style="transform:rotate(2.5deg)"><b>System</b>Update required. Restart to finish installing.</div>
+      <div class="note" style="transform:rotate(-2deg);border:2px solid var(--ink)"><b>Terms of service</b>We've updated our terms. <u>Accept</u> to continue.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.waffle{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;width:min(340px,100%)}
+.waffle span{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.waffle span.v{background:var(--yel);outline:1.5px solid var(--ink);outline-offset:-1.5px}
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:28px 0 36px}
+.bignum{font-size:clamp(4rem,calc(9vw + .5rem),7rem);font-weight:800;line-height:.9}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.card{border:2px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin-bottom:6px}.card p{margin:0;font-size:1rem}
+.key{background:var(--dark);color:var(--ondark);border-radius:12px;padding:20px 22px;margin-top:16px;font-size:1.05em}
+.key a{color:var(--yel)}
+@media(max-width:700px){.stat,.compare{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ai" aria-labelledby="h-ai">
+  <div class="wrap">
+    <h2 id="h-ai">Why AI feels like the answer, and where it falls short</h2>
+    <p>AI tools seem to fix the problem of security fatigue. There is no judgment, the answers are instant, and if an explanation is confusing you can ask it to explain it more simply. For a tired student at midnight, that helps a lot. But researchers have tested how accurate these tools really are.</p>
+    <div class="stat">
+      <div>
+        <div class="waffle" id="waffle" role="img" aria-label="Grid of 100 squares. 40 are highlighted, showing that about 40 out of every 100 programs the AI wrote had security weaknesses."></div>
+      </div>
+      <div>
+        <div class="bignum">40%</div>
+        <p style="font-size:1.1em;margin-top:10px">Nearly 40 percent of the code written by GitHub Copilot, an AI coding assistant, in security-related test scenarios contained known weaknesses that attackers could exploit (<a href="https://doi.org/10.1109/SP46214.2022.9833571">Pearce et al.</a>).</p>
+        <p style="color:var(--soft);font-size:1rem">This study looked at code, but it shows that even an AI tool built for professionals gave unsafe answers a large share of the time.</p>
+      </div>
+    </div>
+    <h3>A second study found something different</h3>
+    <p>Asare and colleagues gave Copilot the same coding situations where real programmers had made security mistakes in the past. Copilot did not repeat those mistakes any more often than the humans did, and in some cases it avoided them (<a href="https://doi.org/10.1007/s10664-023-10380-1">Asare et al.</a>).</p>
+    <div class="compare">
+      <div class="card"><h3>Pearce et al. (2022)</h3><p>Compared AI code to the standard of <strong>secure code</strong>. A large share of it did not meet that standard.</p></div>
+      <div class="card"><h3>Asare et al. (2023)</h3><p>Compared AI code to <strong>code written by people</strong>. It made mistakes at about the same rate.</p></div>
+    </div>
+    <p class="key">Looking at the two studies together, both findings can be true. AI makes about as many mistakes as the people it learns from, so it should not be treated as an expert. The studies were also done about a year apart, and AI tools change quickly, which is another reason to double-check what they tell you.</p>
+  </div>
+</section>
+
+<style>
+.trap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:26px 0}
+.tcol{border-radius:14px;padding:20px}
+.tcol h3{font-size:1.0625rem;margin-bottom:12px}
+.tcol .msg{max-width:100%}
+.agree{background:var(--bg);border:3px solid var(--ink)}
+.agree h3{display:inline-block;background:var(--yel);color:var(--onyel);padding:4px 10px;border-radius:6px}
+.disagree{background:var(--bg);border:2px solid var(--line)}
+.verdict{font-weight:700;margin:6px 0 0;font-size:1rem}
+@media(max-width:700px){.trap{grid-template-columns:1fr}}
+</style>
+<section class="band plane" id="trust" aria-labelledby="h-trust">
+  <div class="wrap">
+    <h2 id="h-trust">"But people don't blindly trust AI anyway"</h2>
+    <p>Alon-Barkat and Busuioc ran three experiments to see whether people would follow algorithms more than human experts, and they found no evidence of that. Participants trusted both about equally. Those studies tested algorithms rather than chatbots, but the same human habits apply to any system that hands us answers. What they did find was <strong>selective adherence</strong>: people were more likely to follow advice when it matched what they already believed (<a href="https://doi.org/10.1093/jopart/muac007">Alon-Barkat and Busuioc</a>).</p>
+    <div class="trap">
+      <div class="tcol agree" role="group" aria-label="Example: the AI tells you what you hoped">
+        <h3>When the AI agrees with you</h3>
+        <div class="msg bot"><span class="who">AI assistant</span>Your password is strong enough. No need to change it.</div>
+        <p class="verdict">People are more likely to accept this answer.</p>
+      </div>
+      <div class="tcol disagree" role="group" aria-label="Example: the AI tells you something you didn't want to hear">
+        <h3>When the AI disagrees with you</h3>
+        <div class="msg bot"><span class="who">AI assistant</span>This password appears in known data breaches. Change it on every site where you use it.</div>
+        <p class="verdict">People are more likely to question or ignore this answer.</p>
+      </div>
+    </div>
+    <p>From a security standpoint, this is a serious problem. The bigger risk is not that we trust AI too much, but that we use it to avoid the uncomfortable parts of security.</p>
+    <p style="color:var(--soft);font-size:0.9375rem">The chat examples on this page are made up to illustrate the research.</p>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;border:2px solid var(--ink);border-radius:14px;padding:18px 20px}
+.step label{cursor:pointer}
+.step input{appearance:none;width:40px;height:40px;border:2.5px solid var(--ink);border-radius:8px;margin:2px 0 0;cursor:pointer;display:grid;place-content:center;background:var(--bg)}
+.step input:checked{background:var(--yel)}
+.step input:checked::after{content:"";width:12px;height:7px;border:solid #121211;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.step h3{margin-bottom:4px}.step p{margin:0;font-size:1rem}
+.step ul{margin:8px 0 0;padding-left:20px;font-size:1rem}
+.done{margin-top:16px;font-weight:700;min-height:1.6em}
+.classmate{font-size:1.15em;max-width:62ch}
+</style>
+<section class="band" id="steps" aria-labelledby="h-steps">
+  <div class="wrap">
+    <h2 id="h-steps">What I am asking you to do</h2>
+    <p class="classmate">I am not asking anyone to stop using AI. I am asking that we treat it like a smart classmate who is helpful and often right, but whose work we still check. Before acting on an AI answer about your online safety, go through these three steps.</p>
+    <ul class="steps">
+      <li class="step"><input type="checkbox" id="c1" aria-labelledby="t1" aria-describedby="s1d"><div><h3 id="t1"><label for="c1">Verify before you trust</label></h3><p id="s1d">Compare the answer against a trusted source before you act on it.</p><ul><li>Got a link? Type the company's real web address yourself instead.</li><li>Got a "fix"? Look for the official help page from that company or your school's IT.</li></ul></div></li>
+      <li class="step"><input type="checkbox" id="c2" aria-labelledby="t2" aria-describedby="s2d"><div><h3 id="t2"><label for="c2">Be suspicious of the answer you were hoping for</label></h3><p id="s2d">If the AI tells you exactly what you wanted to hear, slow down and look again.</p><ul><li>Ask the same question the other way: "What are the risks of this?"</li></ul></div></li>
+      <li class="step"><input type="checkbox" id="c3" aria-labelledby="t3" aria-describedby="s3d"><div><h3 id="t3"><label for="c3">Keep learning the basics</label></h3><p id="s3d">We cannot catch mistakes if we do not know what to look for.</p><ul><li>Learn the signs of a phishing message, how to spot a fake web address, and why reused passwords are risky.</li></ul></div></li>
+    </ul>
+        <p>The habits we form now will follow us into our careers. If we use AI as a tool we question, we can be the generation that makes security knowledge both accessible and reliable.</p>
+  </div>
+</section>
+
+<style>
+.quiz{background:var(--dark);color:var(--ondark)}
+.quiz a{color:var(--yel)}
+.quiz .lede{color:inherit;opacity:.85}
+.tip{border:2px solid var(--yel);border-radius:12px;padding:16px 18px;margin:20px 0 26px;max-width:760px}
+.tip strong{color:var(--yel)}
+.tip p{margin:0;font-size:1rem}
+.tip code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:4px}
+.qgrid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:14px}
+.q{background:var(--bg);color:var(--ink);border-radius:14px;padding:18px;border:3px solid var(--line)}
+.q .addr{font:600 0.9375rem/1.4 ui-monospace,Consolas,"Courier New",monospace;overflow-wrap:break-word;margin:0 0 14px;padding:10px 12px;background:var(--plane);border-radius:8px}
+.q .btns{display:flex;gap:10px}
+.q button{flex:1;min-height:44px;font:inherit;font-weight:700;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.q button:hover:not(:disabled){background:var(--plane)}
+.q button:disabled{cursor:default;opacity:.55}
+.q button.picked{opacity:1;background:var(--ink);color:var(--bg)}
+.q .fb{margin:12px 0 0;font-size:0.9375rem;line-height:1.45}
+.q .fb b{display:block}
+.q.right{border-color:#1f8a4c}.q.wrong{border-color:#c62828}
+.qbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px}
+.score{font-size:1.15em;font-weight:700;margin:0}
+.reset{min-height:44px;padding:0 18px;font:inherit;font-weight:700;border-radius:8px;border:2px solid var(--yel);background:transparent;color:var(--yel);cursor:pointer}
+</style>
+<section class="band quiz" id="quiz" aria-labelledby="h-quiz">
+  <div class="wrap">
+    <h2 id="h-quiz">Spot the fake link</h2>
+    <p class="lede">Practice the first step. For each web address, decide whether it is real or fake. These are only text, so nothing here will take you anywhere.</p>
+    <div class="tip">
+      <p><strong>How to read a web address:</strong> find the first single slash <code>/</code> after the name. The part just before it, like <code>usps.com</code>, is who really owns the site. Anything added in front of it, like <code>usps.com.</code>something, does not make it the real company.</p>
+    </div>
+    <ul class="qgrid" id="qgrid"></ul>
+    <div class="qbar">
+      <p class="score" id="score" aria-live="polite">0 of 6 answered</p>
+      <button class="reset" id="qreset" type="button">Start over</button>
+    </div>
+    <p style="font-size:0.875rem;opacity:.75;margin-top:14px">The fake addresses were made up for this quiz.</p>
+  </div>
+</section>
+
+<style>
+.faq details{border-top:2px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:2px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.05em;padding:14px 0;min-height:44px;list-style-position:outside}
+.faq details p{margin:0 0 16px}
+</style>
+<section class="band plane faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq">Frequently asked questions</h2>
+    <details><summary>So should I stop using AI for this stuff?</summary><p>No. AI can be helpful for explaining a confusing warning or figuring out what questions to ask. It just should not be the only source you rely on.</p></details>
+    <details><summary>I'm not a tech person. Does this apply to me?</summary><p>Yes. The security fatigue study was about everyday computer users, not experts, and selective adherence can happen to anyone, no matter how much they know about technology.</p></details>
+    <details><summary>Isn't AI getting better all the time?</summary><p>AI is changing quickly, and newer tools may do better than the ones in these studies. But even the more positive study found that AI made about as many mistakes as people, so its answers still need to be checked.</p></details>
+    <details><summary>Won't checking everything lead to more security fatigue?</summary><p>You do not need to check every answer. Focus on the ones that could cause harm if they are wrong, such as clicking a link, entering a password or payment information, installing software, or changing a security setting.</p></details>
+    <details><summary>Where does this information come from?</summary><p>I am a cybersecurity student, and I spent this semester researching this question. Every claim on this page links to a peer-reviewed study listed in the Sources section below.</p></details>
+  </div>
+</section>
+
+<style>
+.src{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.src li{border-left:6px solid var(--ink);padding:4px 0 4px 18px}
+.src cite{font-style:normal;display:block;font-size:1rem;overflow-wrap:anywhere}
+.src p{margin:6px 0 0;font-size:0.9375rem;color:var(--soft)}
+</style>
+<section class="band" id="sources" aria-labelledby="h-src">
+  <div class="wrap">
+    <h2 id="h-src">Sources</h2>
+    <p>All four sources are peer-reviewed. Each link opens the official page for the study.</p>
+    <ul class="src">
+      <li><cite>Alon-Barkat, Saar, and Madalina Busuioc. "Human–AI Interactions in Public Sector Decision Making: 'Automation Bias' and 'Selective Adherence' to Algorithmic Advice." <em>Journal of Public Administration Research and Theory</em>, vol. 33, no. 1, 2023, pp. 153–169, <a href="https://doi.org/10.1093/jopart/muac007">https://doi.org/10.1093/jopart/muac007</a>.</cite><p>Found that people trusted algorithms and human experts about equally, but followed advice more often when it matched their beliefs.</p></li>
+      <li><cite>Asare, Owura, et al. "Is GitHub's Copilot as Bad as Humans at Introducing Vulnerabilities in Code?" <em>Empirical Software Engineering</em>, vol. 28, 2023, article 129, <a href="https://doi.org/10.1007/s10664-023-10380-1">https://doi.org/10.1007/s10664-023-10380-1</a>.</cite><p>Found that Copilot made security mistakes about as often as human programmers, and sometimes less often.</p></li>
+      <li><cite>Pearce, Hammond, et al. "Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions." <em>2022 IEEE Symposium on Security and Privacy</em>, IEEE, 2022, pp. 754–768, <a href="https://doi.org/10.1109/SP46214.2022.9833571">https://doi.org/10.1109/SP46214.2022.9833571</a>.</cite><p>Found that nearly 40 percent of Copilot's code in security-related scenarios had weaknesses.</p></li>
+      <li><cite>Stanton, Brian, et al. "Security Fatigue." <em>IT Professional</em>, vol. 18, no. 5, 2016, pp. 26–32, <a href="https://doi.org/10.1109/MITP.2016.84">https://doi.org/10.1109/MITP.2016.84</a>.</cite><p>Interviewed everyday computer users and found that constant security demands led many to stop trying.</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:14px;list-style:none;padding:0;margin:20px 0 0}
+.acc li{background:var(--bg);border-radius:12px;padding:16px 18px;font-size:1rem}
+.acc b{display:block;margin-bottom:2px}
+footer{border-top:6px solid var(--yel);background:var(--dark);color:var(--ondark)}
+footer p{margin:0 0 6px;font-size:0.9375rem}footer a{color:var(--yel)}
+</style>
+<section class="band plane" id="access" aria-labelledby="h-acc">
+  <div class="wrap">
+    <h2 id="h-acc">Accessibility</h2>
+    <p>I designed this page so that people using screen readers, keyboards, phones, or larger text can all use it.</p>
+    <ul class="acc">
+      <li><b>Summary at the top</b>The main argument is summarized at the beginning of the page.</li>
+      <li><b>Larger text button</b>The button at the top of the page makes all text bigger. Browser zoom also works.</li>
+      <li><b>Light and dark mode</b>The button at the top switches between a light page and a dark page, for anyone sensitive to bright screens or glare.</li>
+      <li><b>Image descriptions</b>Each graphic has a text description for screen readers, and the key facts are also written in the text.</li>
+      <li><b>High contrast</b>Text is dark on light backgrounds, or light on dark in dark mode. Yellow is always paired with black text.</li>
+      <li><b>Keyboard navigation</b>The page has a skip-to-content link, visible focus outlines, and headings for moving between sections.</li>
+      <li><b>Plain language</b>Technical terms like "security fatigue" are explained when they first appear.</li>
+      <li><b>No flashing or autoplay</b>Smooth scrolling turns off if your device is set to reduce motion.</li>
+      <li><b>Mobile friendly</b>The layout changes to one column on small screens.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Created by Ashley Turnbull, Cybersecurity and Network Management student, Murray State University.</p>
+    <p>Adapted from "An Open Letter to College Students and Early-Career Developers: AI Won't Do Your Security Thinking for You," English 102, 2026.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  const w=document.getElementById('waffle');
+  w.innerHTML=Array.from({length:100},(_,i)=>'<span'+(i<40?' class="v"':'')+'></span>').join('');
+  const Q=[
+    {a:'usps.com/redelivery',real:true,why:'The name right before the first slash is usps.com, the real Postal Service site.'},
+    {a:'usps-redelivery-help.co',real:false,why:'Extra words were added to the name, and it ends in .co instead of .com. USPS does not own this.'},
+    {a:'paypal.com.account-verify.net/login',real:false,why:'The part before the first slash ends in account-verify.net. "paypal.com" is just a word placed in front to fool you.'},
+    {a:'amazon.com/your-orders',real:true,why:'The owner is amazon.com. Everything after the slash is just a page on Amazon\'s site.'},
+    {a:'micros0ft-support.com',real:false,why:'Look closely: that is a zero, not the letter O. Swapped characters are a common trick.'},
+    {a:'murraystate.edu/academics',real:true,why:'murraystate.edu is Murray State\'s real address. Only schools can get .edu names.'}
+  ];
+  const grid=document.getElementById('qgrid'),score=document.getElementById('score');
+  let answered=0,right=0;
+  const render=()=>{
+    answered=0;right=0;score.textContent='0 of '+Q.length+' answered';
+    grid.innerHTML=Q.map((q,i)=>'<li class="q" id="q'+i+'"><p class="addr" id="qa'+i+'"></p><div class="btns" role="group" aria-labelledby="qa'+i+'"><button type="button" data-i="'+i+'" data-v="1">Real</button><button type="button" data-i="'+i+'" data-v="0">Fake</button></div><p class="fb" id="fb'+i+'" aria-live="polite"></p></li>').join('');
+    Q.forEach((q,i)=>{document.getElementById('qa'+i).textContent=q.a;});
+  };
+  grid.addEventListener('click',e=>{
+    const btn=e.target.closest('button');if(!btn||btn.disabled)return;
+    const i=+btn.dataset.i,q=Q[i],guess=btn.dataset.v==='1',ok=guess===q.real;
+    const card=document.getElementById('q'+i);
+    card.querySelectorAll('button').forEach(x=>x.disabled=true);
+    btn.classList.add('picked');card.classList.add(ok?'right':'wrong');
+    const fb=document.getElementById('fb'+i);fb.innerHTML='';
+    const b=document.createElement('b');b.textContent=(ok?'Correct. ':'Not quite. ')+'This one is '+(q.real?'real.':'fake.');
+    fb.append(b,document.createTextNode(q.why));
+    answered++;if(ok)right++;
+    score.textContent=answered<Q.length?answered+' of '+Q.length+' answered, '+right+' correct':'You got '+right+' of '+Q.length+' correct.';
+  });
+  document.getElementById('qreset').addEventListener('click',render);
+  render();
+  const mb=document.getElementById('menuBtn'),panel=document.getElementById('panel'),ml=document.getElementById('menuLbl');
+  const setMenu=open=>{panel.classList.toggle('open',open);mb.setAttribute('aria-expanded',open);ml.textContent=open?'Close':'Menu';};
+  mb.addEventListener('click',()=>setMenu(!panel.classList.contains('open')));
+  panel.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open')){setMenu(false);mb.focus();}});
+  document.addEventListener('click',e=>{if(panel.classList.contains('open')&&!e.target.closest('.top'))setMenu(false);});
+  const root=document.documentElement,tb=document.getElementById('themeBtn');
+  const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  const label=()=>{tb.textContent=isDark()?'Light mode':'Dark mode';};
+  try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')root.dataset.theme=t;}catch(e){}
+  label();
+  tb.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;label();try{localStorage.setItem('theme',t);}catch(e){}});
+  new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  const b=document.getElementById('bigBtn');
+  b.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('lg');b.setAttribute('aria-pressed',on);b.textContent=on?'Normal text':'Larger text';});
+}
+</script>
+</body>
+</html>
